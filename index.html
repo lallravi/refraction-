@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Internal Reflection Masterclass</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --glass: #93c5fd;
+            --air: #f1f5f9;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .container { max-width: 900px; width: 100%; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        
+        h1 { color: var(--primary); border-bottom: 2px solid var(--air); padding-bottom: 10px; }
+        h2 { color: #1e293b; margin-top: 30px; border-left: 5px solid var(--primary); padding-left: 10px; }
+        
+        .diag-frame { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin: 10px auto; display: block; }
+        .nav-box { display: flex; justify-content: space-between; margin-top: 40px; }
+        
+        button { padding: 12px 28px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-prev { background: #64748b; color: white; }
+
+        .quiz-item { background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #e2e8f0; text-align: center;}
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .option-btn { background: white; border: 2px solid #cbd5e1; padding: 10px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .option-btn:hover { border-color: var(--primary); background: #eff6ff; }
+        .feedback { margin-top: 10px; font-weight: 600; min-height: 22px; }
+
+        .instruction-box { background: #fff7ed; border-left: 5px solid #f97316; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .sim-ui { background: #1e293b; color: white; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 10px; }
+        canvas { background: white; border: 4px solid #1e293b; border-radius: 8px; width: 100%; display: block; }
+        
+        .app-detail { margin-bottom: 30px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="page1">
+        <h1>1. Concepts of Refraction</h1>
+        <p>Light changes speed and direction when moving between materials of different densities.</p>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <div style="flex:1; min-width:300px;">
+                <h3>Case A: Rarer to Denser</h3>
+                <p>Bends <b>Towards the Normal</b>.</p>
+                <svg width="300" height="150" class="diag-frame"><rect width="300" height="75" fill="var(--air)"/><rect y="75" width="300" height="75" fill="var(--glass)"/><line x1="150" y1="0" x2="150" y2="150" stroke="#666" stroke-dasharray="4"/><line x1="80" y1="20" x2="150" y2="75" stroke="red" stroke-width="2"/><line x1="150" y1="75" x2="175" y2="135" stroke="red" stroke-width="2"/></svg>
+            </div>
+            <div style="flex:1; min-width:300px;">
+                <h3>Case B: Denser to Rarer</h3>
+                <p>Bends <b>Away From the Normal</b>.</p>
+                <svg width="300" height="150" class="diag-frame"><rect width="300" height="75" fill="var(--air)"/><rect y="75" width="300" height="75" fill="var(--glass)"/><line x1="150" y1="0" x2="150" y2="150" stroke="#666" stroke-dasharray="4"/><line x1="120" y1="135" x2="150" y2="75" stroke="red" stroke-width="2"/><line x1="150" y1="75" x2="250" y2="20" stroke="red" stroke-width="2"/></svg>
+            </div>
+        </div>
+        <div class="nav-box"><span></span><button class="btn-next" onclick="show(2)">Next: Refraction Quiz →</button></div>
+    </div>
+
+    <div id="page2" class="hidden">
+        <h1>2. Refraction Visual Check</h1>
+        <div class="quiz-item">
+            <p><b>Q1:</b> Light moves Air to Water. Which path is correct?</p>
+            <svg width="200" height="100" class="diag-frame"><rect width="200" height="50" fill="var(--air)"/><rect y="50" width="200" height="50" fill="#bae6fd"/><line x1="100" y1="50" x2="130" y2="90" stroke="green" stroke-width="2"/><line x1="100" y1="50" x2="170" y2="70" stroke="orange" stroke-width="2"/><line x1="50" y1="10" x2="100" y2="50" stroke="red" stroke-width="2"/></svg>
+            <div class="options-grid"><div class="option-btn" onclick="fb(1, 'Correct!', true)">Green Path</div><div class="option-btn" onclick="fb(1, 'Incorrect.', false)">Orange Path</div></div><div id="fb1" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q2:</b> Light moves Glass to Air. Which bends Away?</p>
+            <svg width="200" height="100" class="diag-frame"><rect width="200" height="50" fill="var(--air)"/><rect y="50" width="200" height="50" fill="var(--glass)"/><line x1="100" y1="50" x2="110" y2="10" stroke="orange" stroke-width="2"/><line x1="100" y1="50" x2="180" y2="20" stroke="green" stroke-width="2"/><line x1="80" y1="90" x2="100" y2="50" stroke="red" stroke-width="2"/></svg>
+            <div class="options-grid"><div class="option-btn" onclick="fb(2, 'Correct!', true)">Green Path</div><div class="option-btn" onclick="fb(2, 'Incorrect.', false)">Orange Path</div></div><div id="fb2" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q3:</b> If light hits at 0° (Normal), does it bend?</p>
+            <svg width="200" height="100" class="diag-frame"><rect width="200" height="50" fill="#eee"/><rect y="50" width="200" height="50" fill="#bbb"/><line x1="100" y1="10" x2="100" y2="90" stroke="red" stroke-width="2"/></svg>
+            <div class="options-grid"><div class="option-btn" onclick="fb(3, 'Correct!', true)">No</div><div class="option-btn" onclick="fb(3, 'Incorrect.', false)">Yes</div></div><div id="fb3" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q4:</b> Moving Rarer to Denser, the angle of refraction is...?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(4, 'Correct!', true)">Smaller than Incidence</div><div class="option-btn" onclick="fb(4, 'Incorrect.', false)">Larger than Incidence</div></div><div id="fb4" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q5:</b> Does light speed up entering Air from Water?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(5, 'Correct!', true)">Speed Up</div><div class="option-btn" onclick="fb(5, 'Incorrect.', false)">Slow Down</div></div><div id="fb5" class="feedback"></div>
+        </div>
+        <div class="nav-box"><button class="btn-prev" onclick="show(1)">← Back</button><button class="btn-next" onclick="show(3)">Next: Learn TIR In-Depth →</button></div>
+    </div>
+
+    <div id="page3" class="hidden">
+        <h1>3. Deep Dive: Total Internal Reflection</h1>
+        <p>TIR occurs when light <b>cannot escape</b> the denser medium.</p>
+        <div class="instruction-box">
+            <h3>Simulation Instructions:</h3>
+            <p>1. Increase the angle and watch the orange ray bend away.<br>2. Look for <b>Critical Angle</b>: Green ray at 90°.<br>3. Past that point: Red ray reflects back (TIR).</p>
+        </div>
+        <div class="sim-ui">
+            <label>Adjust Angle: <b id="degOut">30</b>°</label><br>
+            <input type="range" id="angleSlide" min="0" max="80" value="30" step="0.5" style="width:80%">
+        </div>
+        <canvas id="mainCanvas" width="600" height="400"></canvas>
+        <div class="nav-box"><button class="btn-prev" onclick="show(2)">← Back</button><button class="btn-next" onclick="show(4)">Next: TIR Check →</button></div>
+    </div>
+
+    <div id="page4" class="hidden">
+        <h1>4. TIR Mastery Check</h1>
+        <div class="quiz-item">
+            <p><b>Q1:</b> At the critical angle, what is the angle of refraction?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(6, 'Correct!', true)">90°</div><div class="option-btn" onclick="fb(6, 'Incorrect.', false)">0°</div></div><div id="fb6" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q2:</b> If i > Critical Angle, what happens?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(7, 'Correct!', true)">TIR</div><div class="option-btn" onclick="fb(7, 'Incorrect.', false)">Refraction</div></div><div id="fb7" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q3:</b> Can TIR happen going Air to Glass?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(8, 'Correct!', true)">No</div><div class="option-btn" onclick="fb(8, 'Incorrect.', false)">Yes</div></div><div id="fb8" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q4:</b> A diamond sparkles because it has a...?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(9, 'Correct!', true)">Small Critical Angle</div><div class="option-btn" onclick="fb(9, 'Incorrect.', false)">Large Critical Angle</div></div><div id="fb9" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q5:</b> Total Internal Reflection reflects what % of light?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(10, 'Correct!', true)">100%</div><div class="option-btn" onclick="fb(10, 'Incorrect.', false)">50%</div></div><div id="fb10" class="feedback"></div>
+        </div>
+        <div class="nav-box"><button class="btn-prev" onclick="show(3)">← Back</button><button class="btn-next" onclick="show(5)">Next: Applications In Detail →</button></div>
+    </div>
+
+    <div id="page5" class="hidden">
+        <h1>5. How We Use TIR in the Real World</h1>
+        
+        <div class="app-detail">
+            <h2>Optical Fibers</h2>
+            <p>Optical fibers are thin strands of glass used to transmit data as light pulses. To ensure light stays trapped, the fiber is built with two layers:</p>
+            <ul>
+                <li><b>The Core:</b> The inner part where light travels, made of high-density glass.</li>
+                <li><b>The Cladding:</b> The outer layer, made of lower-density glass.</li>
+            </ul>
+            <p>Because the core is denser than the cladding, light hitting the boundary at a steep angle undergoes <b>Total Internal Reflection</b> repeatedly, allowing it to travel around corners and across oceans!</p>
+            <svg width="400" height="100" class="diag-frame"><rect y="30" width="400" height="40" fill="#ddd"/><polyline points="0,50 80,35 160,65 240,35 320,65 400,50" fill="none" stroke="red" stroke-width="2"/><text x="10" y="25" font-size="12">Cladding (Rarer)</text><text x="10" y="85" font-size="12">Core (Denser)</text></svg>
+        </div>
+
+        <div class="app-detail">
+            <h2>Endoscopes</h2>
+            <p>Doctors use endoscopes to see inside the human body. These contain thousands of tiny optical fibers. One bundle carries light into the body to illuminate an organ, while another bundle uses TIR to carry the reflected image back out to a screen.</p>
+        </div>
+
+        <div class="app-detail">
+            <h2>Mirage Formation</h2>
+            <p>On hot days, the air near the ground is hotter and less dense than the air above it. Light from the sky travels down through denser air into rarer air, bends away from the normal, and eventually undergoes TIR. This light enters your eye, making it look like the sky is reflecting on a "pool of water" on the road.</p>
+        </div>
+
+        <div class="nav-box"><button class="btn-prev" onclick="show(4)">← Back</button><button class="btn-next" onclick="show(6)">Next: Final Applications Quiz →</button></div>
+    </div>
+
+    <div id="page6" class="hidden">
+        <h1>6. Application Mastery Quiz</h1>
+        <div class="quiz-item">
+            <p><b>Q1:</b> In an optical fiber, which part must be <b>denser</b>?</p>
+            <svg width="200" height="80" class="diag-frame"><rect y="20" width="200" height="40" fill="#ddd" stroke="#333"/><line x1="0" y1="40" x2="200" y2="40" stroke="red" stroke-dasharray="4"/></svg>
+            <div class="options-grid"><div class="option-btn" onclick="fb(11, 'Correct! The core is denser.', true)">Core</div><div class="option-btn" onclick="fb(11, 'Incorrect.', false)">Cladding</div></div><div id="fb11" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q2:</b> How does light travel through a curved fiber optic cable?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(12, 'Correct!', true)">Bouncing via TIR</div><div class="option-btn" onclick="fb(12, 'Incorrect.', false)">Bending via Refraction</div></div><div id="fb12" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q3:</b> What is the main purpose of an Endoscope?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(13, 'Correct!', true)">Seeing inside the body</div><div class="option-btn" onclick="fb(13, 'Incorrect.', false)">Taking X-Rays</div></div><div id="fb13" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q4:</b> In a Mirage, light travels from <b>Denser</b> air to <b>Rarer</b> air. Why is the air near the ground rarer?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(14, 'Correct! Heat makes air less dense.', true)">It is hotter</div><div class="option-btn" onclick="fb(14, 'Incorrect.', false)">It is colder</div></div><div id="fb14" class="feedback"></div>
+        </div>
+        <div class="quiz-item">
+            <p><b>Q5:</b> What happens to light in a fiber if the angle is <b>smaller</b> than the critical angle?</p>
+            <div class="options-grid"><div class="option-btn" onclick="fb(15, 'Correct! It escapes.', true)">It escapes into the cladding</div><div class="option-btn" onclick="fb(15, 'Incorrect.', false)">It reflects perfectly</div></div><div id="fb15" class="feedback"></div>
+        </div>
+        <div class="nav-box"><button class="btn-prev" onclick="show(5)">← Back</button><button class="btn-next" onclick="location.reload()">Restart</button></div>
+    </div>
+
+</div>
+
+<script>
+    function show(p) {
+        document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+        document.getElementById('page' + p).classList.remove('hidden');
+        if(p === 3) draw();
+        window.scrollTo(0,0);
+    }
+
+    function fb(id, text, isCorrect) {
+        const el = document.getElementById('fb' + id);
+        el.innerText = text;
+        el.style.color = isCorrect ? 'var(--success)' : 'var(--danger)';
+    }
+
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const slider = document.getElementById('angleSlide');
+    const n1 = 1.5, n2 = 1.0, critAngle = 41.8;
+
+    slider.oninput = draw;
+
+    function draw() {
+        const iDeg = parseFloat(slider.value);
+        document.getElementById('degOut').innerText = iDeg;
+        const iRad = iDeg * (Math.PI/180);
+        ctx.clearRect(0,0,600,400);
+        
+        ctx.fillStyle = "#f8fafc"; ctx.fillRect(0,0,600,200);
+        ctx.fillStyle = "#93c5fd"; ctx.fillRect(0,200,600,200);
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(300,50); ctx.lineTo(300,350); ctx.strokeStyle="#94a3b8"; ctx.stroke();
+        ctx.setLineDash([]);
+
+        const startX = 300 - 180 * Math.sin(iRad), startY = 200 + 180 * Math.cos(iRad);
+        ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(300, 200);
+        ctx.strokeStyle = "red"; ctx.lineWidth = 4; ctx.stroke();
+        
+        ctx.fillStyle = "black"; ctx.font = "bold 14px Arial";
+        ctx.fillText("Incidence Angle: " + iDeg + "°", startX - 40, startY + 25);
+
+        if (iDeg < critAngle - 0.5) {
+            const rRad = Math.asin((n1 * Math.sin(iRad)) / n2);
+            const rDeg = (rRad * 180 / Math.PI).toFixed(1);
+            const endX = 300 + 180 * Math.sin(rRad), endY = 200 - 180 * Math.cos(rRad);
+            ctx.beginPath(); ctx.moveTo(300, 200); ctx.lineTo(endX, endY);
+            ctx.strokeStyle = "#f97316"; ctx.stroke();
+            ctx.fillText("Refraction Angle: " + rDeg + "°", endX + 10, endY - 10);
+        } else if (Math.abs(iDeg - critAngle) <= 0.5) {
+            ctx.beginPath(); ctx.moveTo(300, 200); ctx.lineTo(580, 200);
+            ctx.strokeStyle = "var(--success)"; ctx.lineWidth = 6; ctx.stroke();
+            ctx.fillStyle = "var(--success)";
+            ctx.fillText("CRITICAL ANGLE REACHED!", 310, 190);
+            ctx.fillText("Refraction Angle: 90°", 310, 215);
+        } else {
+            const endX = 300 + 180 * Math.sin(iRad), endY = 200 + 180 * Math.cos(iRad);
+            ctx.beginPath(); ctx.moveTo(300, 200); ctx.lineTo(endX, endY);
+            ctx.strokeStyle = "red"; ctx.stroke();
+            ctx.fillText("TIR: Reflection Angle: " + iDeg + "°", endX - 100, endY + 25);
+        }
+    }
+</script>
+</body>
+</html>
